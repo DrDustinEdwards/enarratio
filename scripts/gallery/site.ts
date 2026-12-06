@@ -5,6 +5,7 @@ import { defineHead, headHtml } from "@drdustinedwards/site-helpers/head";
 import { iconLinks } from "@drdustinedwards/site-helpers/icons";
 import { graph, thing, website } from "@drdustinedwards/site-helpers/schema";
 import { integrityHash } from "@dustinedwards/site-runtime/csp";
+import { pageTagsHtml } from "@dustinedwards/site-runtime/page-tags";
 import { enarratio } from "@dustinedwards/site-runtime/sites";
 import { familyFooterHtml } from "capsomer/behavior/family-footer";
 import { letterheadHtml } from "capsomer/behavior/site-header";
@@ -99,8 +100,19 @@ export function head(
 ${headHtml([...tags, ...data.map((node) => ({ "script:ld+json": node }))])}
 ${ICON_TAGS}
 <link rel="stylesheet" href="/capsomer.css">
-${themeCss ? `<link rel="stylesheet" href="${themeCss}">\n` : ""}<script src="/theme.js" integrity="${scripts["theme.js"]}" crossorigin="anonymous"></script>`;
+${themeCss ? `<link rel="stylesheet" href="${themeCss}">\n` : ""}<script src="/theme.js" integrity="${scripts["theme.js"]}" crossorigin="anonymous"></script>
+${EDGE_TAGS}`;
 }
+
+/**
+ * The Search for Agents lines and the Web Analytics beacon, written here instead of by the edge (the token is
+ * dustinedwards.info's, public in every page). Every page leaves the Worker with no-transform (worker/index.ts),
+ * because either edit dropped the page's ETag and a repeat visit downloaded the page again.
+ */
+const EDGE_TAGS = pageTagsHtml({
+  token: "000167977dd94619889112c24865d522",
+  origin: SITE,
+});
 
 /** The family icon set's links, on every page; the files are in site/icons. */
 const ICON_TAGS = iconLinks()
