@@ -402,7 +402,9 @@ npm run test:browser                              # accessibility, interaction, 
 ```
 
 Development needs Node.js 24 or later, which runs the TypeScript scripts directly; `.nvmrc`
-pins 26.
+pins the exact version the family builds on, 26.13.1. `engines.node` in `package.json` is a
+range (`>=22`), not that pin, because Enarratio is a library and its readers' Node versions
+are theirs to choose.
 
 The gallery is hosted at https://enarratio.dustinedwards.info as an assets-only
 Cloudflare Worker (`wrangler.jsonc`), with a strict Content-Security-Policy
