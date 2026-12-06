@@ -44,6 +44,9 @@ const site = staticSite({
   site: enarratio,
   siteName: "Enarratio",
   headers: TDM_RESERVATION_HEADERS,
+  // No edge rewriting of a page, which dropped its ETag: the gallery build writes the beacon and the search lines
+  // (scripts/gallery/site.ts).
+  untransformedPages: true,
 });
 
 const pages = async (
