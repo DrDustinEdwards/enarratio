@@ -93,7 +93,7 @@ export function prepareSparkline(
   const max = maxOf(present);
   const summary = sentence({
     subject: options.label ?? "",
-    values: count(values.length),
+    values: count(present.length),
     first: format(present[0] as number),
     last: format(present[present.length - 1] as number),
     lowest: format(min),

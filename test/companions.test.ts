@@ -26,7 +26,7 @@ describe("sparklineTable", () => {
   const { summary, table, markup } = sparklineTable(options);
 
   it("states the values the sparkline's text alternative states", () => {
-    expect(summary).toBe("Entries per year: 5 values, from 3 to 11; lowest 3, highest 11.");
+    expect(summary).toBe("Entries per year: 4 values, from 3 to 11; lowest 3, highest 11.");
     expect(parse(sparkline({ ...options, inline: true })).getAttribute("aria-label")).toBe(summary);
   });
 

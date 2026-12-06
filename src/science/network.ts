@@ -111,8 +111,9 @@ export function networkChart(options: NetworkChartOptions): string {
           `${KIND}: link ${i + 1} names "${a ? l.target : l.source}", which is not a node`,
         );
       }
+      // A link from a node to itself is one connection, not two.
       a.degree += 1;
-      b.degree += 1;
+      if (b !== a) b.degree += 1;
       return { source: a, target: b, a, b };
     },
   );
@@ -212,7 +213,7 @@ export function networkChart(options: NetworkChartOptions): string {
   const neighbors = new Map<string, string[]>(laidOut.map((n) => [n.id, []]));
   for (const e of edges) {
     neighbors.get(e.a.id)?.push(e.b.label);
-    neighbors.get(e.b.id)?.push(e.a.label);
+    if (e.b !== e.a) neighbors.get(e.b.id)?.push(e.a.label);
   }
 
   // The most connected nodes, ties in the order given.

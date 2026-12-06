@@ -158,8 +158,8 @@ export function survivalPlot<T extends object>(options: SurvivalPlotOptions<T>):
         k: c.k,
         t: c.estimate.end,
         s: last?.survival ?? 1,
-        lower: last?.lower ?? 1,
-        upper: last?.upper ?? 1,
+        lower: last ? last.lower : 1,
+        upper: last ? last.upper : 1,
       },
     ];
   });
@@ -175,8 +175,10 @@ export function survivalPlot<T extends object>(options: SurvivalPlotOptions<T>):
   const steps: StepRow[] = curves.flatMap((c) =>
     c.estimate.steps.map((s, i) => ({ ...s, name: c.name, k: c.k, i })),
   );
-  const ci = (s: { readonly lower: number; readonly upper: number }): string =>
-    strings.range(probability(s.lower), probability(s.upper));
+  const ci = (s: { readonly lower?: number; readonly upper?: number }): string =>
+    s.lower === undefined || s.upper === undefined
+      ? terms.none
+      : strings.range(probability(s.lower), probability(s.upper));
   const describe = (s: StepRow): string =>
     `${multi ? `${s.name}, ` : ""}${timeLabel ?? time} ${number(s.time)}: ${terms.survival.toLowerCase()} ${probability(s.survival)} (${terms.confidence95} ${ci(s)}), ${terms.atRisk.toLowerCase()} ${number(s.atRisk)}, ${terms.events.toLowerCase()} ${number(s.events)}`;
 
@@ -340,8 +342,8 @@ export function survivalPlot<T extends object>(options: SurvivalPlotOptions<T>):
           ...c.estimate.steps.map((s) => ({
             at: `${timeLabel ?? time} ${number(s.time)}`,
             value: s.survival,
-            lower: s.lower,
-            upper: s.upper,
+            lower: s.lower ?? null,
+            upper: s.upper ?? null,
           })),
         ],
       })),

@@ -7,6 +7,16 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+### Fixed
+
+- `genomeTrack` draws features on a scale from 0.5 to length + 0.5, so end bases sit inside the frame and a length of 1 has width.
+- `histogram` with `density: true` throws when the bins are not all the same width, instead of scaling the curve by the first bin.
+- `sparkline` counts the values present, not the gaps, in its text.
+- `kaplanMeier` leaves `lower` and `upper` off a step where the log-log interval is undefined (survival 0), as R's survfit gives NA; the survival chart shows no band there and the table says none. Both fields are now optional on `SurvivalStep`.
+- `sankey` throws when a column's padding leaves no height, instead of dropping every link.
+- `networkChart` counts a self-loop as one connection and lists the node once.
+- The `stylesheet` docs no longer say per-chart colors are checked for contrast.
+
 ## [0.17.3] - 2026-11-25
 
 ### Fixed
