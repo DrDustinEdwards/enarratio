@@ -30,6 +30,16 @@
   // reports (worker/index.ts, record 0018). Invocation logs (one per request) stay off: the
   // gallery records nothing about its readers.
   "observability": { "logs": { "enabled": true, "invocation_logs": false } },
+  // At most 60 violation reports a minute from one address reach the log (site-runtime staticSite reads this binding); the rest still get 204.
+  // namespace_id is this site's own: sites sharing one share counters. Taken: 7201 dustinedwards.info, 7302 germomics, 7402 txasm,
+  // 7502 julieedwards.info, 7601 bsw, 7701 prelum, 7702, 7703 carrel, 7717 foxing, 7718 foxhound, 7801 capsomer; 7704 is enarratio's.
+  "ratelimits": [
+    {
+      "name": "CSP_REPORT_RATE_LIMIT",
+      "namespace_id": "7704",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
   "workers_dev": false,
   "preview_urls": false,
 }
