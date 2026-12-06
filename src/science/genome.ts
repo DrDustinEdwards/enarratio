@@ -240,8 +240,8 @@ export function genomeTrack(options: GenomeTrackOptions): string {
   const marks: Plot.Markish[] = [
     Plot.ruleY(rows, {
       y: (r: string) => r,
-      x1: 1,
-      x2: length,
+      x1: 0.5,
+      x2: length + 0.5,
       stroke: "var(--enarratio-grid)",
       strokeWidth: 2,
     }),
@@ -292,7 +292,7 @@ export function genomeTrack(options: GenomeTrackOptions): string {
       marginBottom: 44,
       x: {
         type: "linear",
-        domain: [1, length],
+        domain: [0.5, length + 0.5],
         label: positionLabel,
         grid: true,
       },

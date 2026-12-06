@@ -118,6 +118,11 @@ export function histogram<T extends object>(given: HistogramOptions<T>): string 
     Plot.ruleY([0]),
   ];
   if (options.density) {
+    const first = (bins[0] as Bin).x1 - (bins[0] as Bin).x0;
+    if (bins.some((b) => Math.abs(b.x1 - b.x0 - first) > first * 1e-9))
+      throw new Error(
+        `${HISTOGRAM}: density needs bins of equal width to be scaled to counts; leave thresholds even or set density to false`,
+      );
     const bandwidth = silvermanBandwidth(values);
     const width = (bins[0] as Bin).x1 - (bins[0] as Bin).x0;
     const xs = grid((bins[0] as Bin).x0, (bins[bins.length - 1] as Bin).x1, 120);

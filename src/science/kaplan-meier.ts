@@ -16,9 +16,13 @@ export interface SurvivalStep {
   readonly survival: number;
   /** Greenwood's standard error of `survival`. */
   readonly standardError: number;
-  /** The 95% confidence interval, log-log transformed so it stays within 0 and 1. */
-  readonly lower: number;
-  readonly upper: number;
+  /**
+   * The 95% confidence interval, log-log transformed so it stays within 0 and 1. Absent where the
+   * transform is undefined (survival is 0, or the last subjects at risk all had the event), as R's
+   * survfit gives NA there.
+   */
+  readonly lower?: number;
+  readonly upper?: number;
 }
 
 /** A Kaplan-Meier estimate: its steps, every censoring time, and the median survival time. */
@@ -70,8 +74,8 @@ export function kaplanMeier(
       survival *= 1 - d / atRisk;
       greenwood += atRisk > d ? d / (atRisk * (atRisk - d)) : Number.POSITIVE_INFINITY;
       const se = survival * Math.sqrt(greenwood);
-      let lower = 0;
-      let upper = 1;
+      let lower: number | undefined;
+      let upper: number | undefined;
       if (survival > 0 && survival < 1 && Number.isFinite(greenwood)) {
         // exp(-exp(log(-log S) ± z sqrt(V) / |log S|)), V = Greenwood's sum.
         const spread = (Z_975 * Math.sqrt(greenwood)) / Math.abs(Math.log(survival));
@@ -88,8 +92,7 @@ export function kaplanMeier(
         censored: c,
         survival,
         standardError: se,
-        lower,
-        upper,
+        ...(lower === undefined || upper === undefined ? {} : { lower, upper }),
       });
     }
     atRisk -= d + c;

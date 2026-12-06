@@ -153,6 +153,12 @@ export function sankeyLayout(
     n.value = Math.max(sum(ins.get(n) ?? []), sum(outs.get(n) ?? []));
   }
   const cols = Array.from({ length: columns }, (_, c) => nodes.filter((n) => n.column === c));
+  for (const col of cols) {
+    if (height <= (col.length - 1) * padding)
+      throw new Error(
+        `${kind}: ${col.length} nodes in one column need more than ${(col.length - 1) * padding} of height for their padding; give the chart more height or fewer nodes in that column`,
+      );
+  }
   const ky = Math.min(
     ...cols.map((col) => {
       const total = col.reduce((s, n) => s + n.value, 0);

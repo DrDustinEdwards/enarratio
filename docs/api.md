@@ -1626,8 +1626,9 @@ since they are written into CSS.
 `stylesheet(theme: Theme, options?: StylesheetOptions): string`. The CSS a
 page includes once. Light and dark follow the page's `color-scheme`. It
 validates the theme with `defineTheme` first and throws when `checkTheme`
-reports an error, so a chart is never drawn in colors some readers cannot read
-or tell apart. Labels printed on marks take the scheme's text or background
+reports an error, so the theme's own colors are never ones some readers cannot
+read or tell apart. Colors set on a single chart are checked only for characters
+that would break the CSS, not for contrast. Labels printed on marks take the scheme's text or background
 color when it reaches 4.5:1, otherwise black or white.
 
 ### `colorStyles`
