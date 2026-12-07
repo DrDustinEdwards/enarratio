@@ -55,8 +55,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # NVDA hears nothing under Node 26.13.1 (the .nvmrc pin): every NVDA run on it failed from 2026-12-06, and the
+          # same suite passed on 26.14.0 (runs 47541858480, 47861578276). Lift this when .nvmrc moves past 26.13.1.
           - os: windows-2025
             project: nvda-chrome
+            node: 26.14.0
           - os: macos-15
             project: voiceover-webkit
     steps:
@@ -65,6 +68,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
+          node-version: ${{ matrix.node }}
           node-version-file: .nvmrc
           cache: npm
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
