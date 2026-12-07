@@ -139,7 +139,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
-    "puppeteer": "25.19.0",
+    "puppeteer": "26.0.0",
     "rolldown": "1.3.4",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
