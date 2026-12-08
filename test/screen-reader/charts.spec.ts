@@ -25,6 +25,7 @@ const CHARTS = [
 test.use({ screenReaderStartOptions: { capture: true } });
 
 const squash = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+const isNvda = (project: string): boolean => project.startsWith("nvda");
 const pause = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
 
 async function heard(screenReader: ScreenReaderPlaywright): Promise<string[]> {
@@ -86,7 +87,30 @@ for (const { id, kind } of CHARTS) {
     screenReader,
   }) => {
     await openGallery(page);
+    // Guidepup's navigateToWebContent returns when NVDA has been told its keys, not when the page
+    // has received them. On a slow run the last of them (a Tab, then Escape, then Ctrl+Home, to
+    // restore browse mode) reached Chrome after the heading below had its focus, so the Tab moved
+    // focus on to the chart's Sound button, NVDA went into focus mode there, and every key after
+    // that said nothing. Wait until the page has seen the whole sequence.
+    const keysArrived = isNvda(test.info().project.name)
+      ? page.evaluate(
+          () =>
+            new Promise<void>((resolve) => {
+              const order = ["Tab", "Escape", "Control"];
+              let seen = 0;
+              const on = (e: KeyboardEvent): void => {
+                if (e.key === order[seen]) seen++;
+                if (seen < order.length) return;
+                document.removeEventListener("keydown", on, true);
+                resolve();
+              };
+              document.addEventListener("keydown", on, true);
+            }),
+        )
+      : Promise.resolve();
     await screenReader.navigateToWebContent();
+    await keysArrived;
+    await pause(1000);
     const section = page.locator(`#${id}`);
     const f = await facts(section);
     expect(f.first, "the chart has a focusable point").toMatch(/\d+ of \d+$/);
