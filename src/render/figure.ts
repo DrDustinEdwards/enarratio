@@ -105,6 +105,11 @@ export interface FigureOptions extends IssueOptions {
    * default. "Download CSV" is a link and works without script, so it stays either way.
    */
   readonly controls?: boolean;
+  /**
+   * Shows each toolbar control as its icon alone. The word stays in the markup as the control's
+   * name for assistive technology, and shows as the browser's hover title. Off by default.
+   */
+  readonly iconControls?: boolean;
 }
 
 /** The SVG without its marks' hover titles: each `<title>` becomes its `data-enarratio-label`. */
@@ -450,6 +455,7 @@ export function figure(options: FigureOptions, parts: FigureParts): string {
       "data-enarratio-textured": parts.textured,
       // Nothing in a primitive's drawing is interactive, so enhance() leaves the figure alone.
       "data-enarratio-static": parts.fixed,
+      "data-enarratio-icon-controls": options.iconControls ? true : undefined,
     },
     [
       head ? element("figcaption", { class: "enarratio-head" }, head) : "",

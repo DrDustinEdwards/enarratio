@@ -138,6 +138,8 @@ export const CONTROL_RULES = `.enarratio-controls {
 @container (width < 22.25em) {
   .enarratio-controls:has(> :nth-child(4)) .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+.enarratio[data-enarratio-icon-controls] .enarratio-controls .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.enarratio[data-enarratio-icon-controls] .enarratio-controls > :is(button, details > summary) { padding-inline: 0.5em; }
 .enarratio-legend button { min-height: 24px; }
 .enarratio-legend button { box-sizing: border-box; }
 @media (scripting: none) {
