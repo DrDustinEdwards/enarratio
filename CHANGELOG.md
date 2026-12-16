@@ -16,6 +16,7 @@ change the public API; every such change is listed here.
 - `sankey` throws when a column's padding leaves no height, instead of dropping every link.
 - `networkChart` counts a self-loop as one connection and lists the node once.
 - The `stylesheet` docs no longer say per-chart colors are checked for contrast.
+- A table chart's header row no longer grows when script turns its headings into sort buttons: its line is 24 px tall from the first paint, so the page below it does not move (a layout shift the chart audit reported on the Portal's demo).
 - A highlighted range's label moves to another corner of the range instead of landing on a bar's value label.
 
 ## [0.17.3] - 2026-11-25
