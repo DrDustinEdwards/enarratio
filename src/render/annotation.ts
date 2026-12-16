@@ -150,9 +150,24 @@ function label(
   };
 }
 
+/** A rectangle in the drawing's pixels. */
+export interface Rect {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+const overlaps = (a: Rect, b: Rect): boolean =>
+  a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+/** The height of a line of annotation text, in pixels. */
+const LINE = 14;
+
 /**
  * Lays out the annotations on the chart's scales. `swap` is for horizontal bars, whose x field
- * runs down the y axis.
+ * runs down the y axis. `avoid` is text the chart has already drawn (its value labels): a range's
+ * label moves to another corner of the range rather than land on it.
  */
 export function annotationShapes(
   kind: string,
@@ -160,6 +175,7 @@ export function annotationShapes(
   scaleOf: (axis: "x" | "y") => AnnotationScale | undefined,
   swap = false,
   width?: number,
+  avoid: readonly Rect[] = [],
 ): AnnotationShapes {
   // Text kept inside a drawing `width` wide, at its narrowest.
   const char = width === undefined ? 0 : charWidth(width);
@@ -206,11 +222,48 @@ export function annotationShapes(
         const room = a.label.length * char;
         const fromLeft = inside(rect.x + 4, rect.x + 4 + room);
         const end = Math.min(rect.x + rect.width - 4, (width ?? Infinity) - 3);
-        behind.push(
-          fromLeft
-            ? label(rect.x + 4, rect.y + 8, a.label, "start", true)
-            : label(end, rect.y + 8, a.label, "end", true),
-        );
+        const left = rect.x + 4;
+        // The corners in order of preference: the one that always was, then its other side, then
+        // along the bottom edge. The first that clears the chart's own text wins.
+        const bottom = rect.y + rect.height - 8;
+        const corners: [number, number, "start" | "end"][] = fromLeft
+          ? [
+              [left, rect.y + 8, "start"],
+              [end, rect.y + 8, "end"],
+              [left, bottom, "start"],
+              [end, bottom, "end"],
+            ]
+          : [
+              [end, rect.y + 8, "end"],
+              [left, rect.y + 8, "start"],
+              [end, bottom, "end"],
+              [left, bottom, "start"],
+            ];
+        const clear = (x: number, y: number, anchor: "start" | "end"): boolean => {
+          const box = {
+            x: anchor === "start" ? x : x - room,
+            y: y - LINE / 2,
+            width: room,
+            height: LINE,
+          };
+          return (
+            inside(box.x, box.x + room) &&
+            box.y >= rect.y &&
+            box.y + LINE <= rect.y + rect.height &&
+            !avoid.some((r) => overlaps(box, r))
+          );
+        };
+        // Failing the corners, along the top edge and then the bottom edge, from the left, to the
+        // first gap in the chart's own text (a column with no bar to speak of).
+        const along: [number, number, "start" | "end"][] = [];
+        if (avoid.length > 0) {
+          for (const y of [rect.y + 8, bottom]) {
+            for (let x = left; x + room <= end; x += 6) along.push([x, y, "start"]);
+          }
+        }
+        const [x, y, anchor] =
+          (avoid.length > 0 && [...corners, ...along].find((c) => clear(...c))) || corners[0]!;
+        behind.push(label(x, y, a.label, anchor, true));
       }
       continue;
     }
