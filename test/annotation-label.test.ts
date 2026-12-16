@@ -47,3 +47,41 @@ describe("a range's label with every corner taken", () => {
     expect(Number(t?.["x"])).toBeGreaterThanOrEqual(80);
   });
 });
+
+describe("the light bar chart", () => {
+  it("passes its bars to the label, so a range's label does not sit on one", async () => {
+    const { barChart } = await import("../src/lite/index.js");
+    const { parse } = await import("./helpers.js");
+    // Twelve tall bars: the first stands where the range's label would go.
+    const data = Array.from({ length: 12 }, (_, i) => ({
+      day: `D${i + 1}`,
+      words: i < 2 ? 700 : 300,
+    }));
+    const options = {
+      data,
+      x: "day",
+      y: "words",
+      alt: "Words",
+      annotations: [{ type: "range", axis: "y", from: 500, to: 690, label: "Target" }],
+    } as const;
+    const place = (markup: string) => {
+      const fig = parse(markup);
+      const label = [...fig.querySelectorAll('[data-enarratio-mark="range annotation"] text')].find(
+        (t) => t.textContent === "Target",
+      );
+      const x = Number(label?.getAttribute("x"));
+      const y = Number(label?.getAttribute("y"));
+      const left = label?.getAttribute("text-anchor") === "end" ? x - 40 : x;
+      const bars = [...fig.querySelectorAll('[data-enarratio-mark="bar"] path')].flatMap((p) => {
+        const m = /^M([\d.]+),[\d.]+V([\d.]+)A[^H]*H([\d.]+)/.exec(p.getAttribute("d") ?? "");
+        return m ? [{ left: Number(m[1]), top: Number(m[2]) - 4, right: Number(m[3]) + 4 }] : [];
+      });
+      expect(bars.length).toBe(12);
+      return bars.filter(
+        (b) => left < b.right && left + 40 > b.left && y + 6 > b.top && y - 6 < 262,
+      );
+    };
+    // The label sits on a bar when nothing is passed, and clear of them all as the chart draws it.
+    expect(place(barChart(options))).toEqual([]);
+  });
+});
