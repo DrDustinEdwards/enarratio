@@ -367,6 +367,22 @@ describe("enhance: toolbar, expand and address", () => {
     await p.close();
   });
 
+  it("keeps a table chart's header the same height before and after script makes its headings buttons", async () => {
+    const header = '[data-example="table-chart"] .enarratio-data thead th';
+    const heights = async (scripts: boolean): Promise<number[]> => {
+      const p = await harness.open("index.html", "light", { scripts });
+      const out = await p.$$eval(header, (ths) =>
+        ths.map((th) => th.getBoundingClientRect().height),
+      );
+      await p.close();
+      return out;
+    };
+    const without = await heights(false);
+    const withScript = await heights(true);
+    expect(without.length).toBeGreaterThan(0);
+    expect(withScript).toEqual(without);
+  });
+
   it("keeps a filter in the address, and shows it again from a link", async () => {
     const p = await harness.open("index.html", "light");
     await p.click(`${STACKED} [data-enarratio-x="2021"][data-enarratio-series="Talks"]`);
