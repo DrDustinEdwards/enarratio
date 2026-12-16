@@ -191,6 +191,8 @@ ${textureRules(".enarratio[data-enarratio-textured]")}
   text-align: left;
 }
 .enarratio-data td { font-variant-numeric: tabular-nums; text-align: right; }
+/* A table chart's header cells become 24 px sort buttons once script runs: the line is that tall from the first paint, so the header does not grow and push the page down. */
+.enarratio-table-chart thead th { line-height: 24px; }
 .enarratio-data .enarratio-heat { background: var(--enarratio-slot); color: var(--enarratio-slot-ink); }
 .enarratio .enarratio-cell-bar {
   display: inline-block;

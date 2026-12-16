@@ -5,6 +5,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { exampleTheme } from "../examples/themes/example.js";
 import {
+  baseStylesheet,
   checkTheme,
   contrastRatio,
   defineTheme,
@@ -495,5 +496,14 @@ describe("screen reader text", () => {
     const html = densityPlot({ data, x: "v", bandwidth: 0.5, alt: "Two clusters", title: "T" });
     expect(/0\.0000000/.test(html)).toBe(false);
     expect(/\dE-\d/.test(html)).toBe(true);
+  });
+});
+
+describe("a table chart's header before script", () => {
+  it("is as tall as the sort button script puts in it, so the page does not move when it runs", () => {
+    // The button is `min-height: 24px`; the header's line is 24px from the first paint.
+    const css = baseStylesheet();
+    expect(css).toContain(".enarratio-data th button {\n  min-height: 24px;");
+    expect(css).toMatch(/\.enarratio-table-chart thead th \{ line-height: 24px; \}/);
   });
 });
