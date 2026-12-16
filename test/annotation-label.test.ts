@@ -73,12 +73,21 @@ describe("the light bar chart", () => {
       const y = Number(label?.getAttribute("y"));
       const left = label?.getAttribute("text-anchor") === "end" ? x - 40 : x;
       const bars = [...fig.querySelectorAll('[data-enarratio-mark="bar"] path')].flatMap((p) => {
-        const m = /^M([\d.]+),[\d.]+V([\d.]+)A[^H]*H([\d.]+)/.exec(p.getAttribute("d") ?? "");
-        return m ? [{ left: Number(m[1]), top: Number(m[2]) - 4, right: Number(m[3]) + 4 }] : [];
+        const m = /^M([\d.]+),([\d.]+)V([\d.]+)A[^H]*H([\d.]+)/.exec(p.getAttribute("d") ?? "");
+        return m
+          ? [
+              {
+                left: Number(m[1]),
+                top: Number(m[3]) - 4,
+                base: Number(m[2]),
+                right: Number(m[4]) + 4,
+              },
+            ]
+          : [];
       });
       expect(bars.length).toBe(12);
       return bars.filter(
-        (b) => left < b.right && left + 40 > b.left && y + 6 > b.top && y - 6 < 262,
+        (b) => left < b.right && left + 40 > b.left && y + 6 > b.top && y - 6 < b.base,
       );
     };
     // The label sits on a bar when nothing is passed, and clear of them all as the chart draws it.
