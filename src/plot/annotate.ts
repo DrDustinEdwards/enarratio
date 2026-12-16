@@ -32,12 +32,20 @@ export function drawAnnotations(
   if (!annotations || annotations.length === 0) return undefined;
   return (svg) => {
     const plot = svg as unknown as Plot.Plot;
+    // The chart's own text marks (its value labels): a range's label keeps off them.
+    const avoid = [...svg.querySelectorAll<SVGTextElement>("[data-enarratio-mark] text")]
+      .filter((t) => typeof t.getBBox === "function")
+      .map((t) => {
+        const b = t.getBBox();
+        return { x: b.x, y: b.y, width: b.width, height: b.height };
+      });
     const shapes = annotationShapes(
       kind,
       annotations,
       (axis) => plot.scale(axis) as unknown as AnnotationScale | undefined,
       swap,
       Number(svg.getAttribute("width")) || undefined,
+      avoid,
     );
     const doc = svg.ownerDocument;
     const group = (attrs: Readonly<Record<string, string>>, list: readonly Shape[]) => {

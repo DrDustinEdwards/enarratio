@@ -8,6 +8,7 @@ import {
   type Annotation,
   type AnnotationScale,
   annotationShapes,
+  type Rect,
   type Shape,
 } from "../render/annotation.js";
 import type { Band, Continuous, Pair } from "./scale.js";
@@ -49,9 +50,10 @@ export function annotationMarkup(
   scaleOf: (axis: "x" | "y") => AnnotationScale | undefined,
   swap = false,
   width?: number,
+  avoid: readonly Rect[] = [],
 ): { readonly behind: string; readonly above: string } {
   if (!annotations || annotations.length === 0) return { behind: "", above: "" };
-  const { behind, above } = annotationShapes(kind, annotations, scaleOf, swap, width);
+  const { behind, above } = annotationShapes(kind, annotations, scaleOf, swap, width, avoid);
   const group = (attrs: Attrs, list: readonly Shape[]): string =>
     list.length === 0 ? "" : el("g", attrs, list.map(shape).join(""));
   return {

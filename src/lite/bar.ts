@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 
+import type { Rect } from "../render/annotation.js";
 import { type BarChartOptions, type BarPoint } from "../render/bar-options.js";
 import { type BarModel, barModel, FACET_PADDING } from "../render/bar-model.js";
 import { markKey } from "../render/data.js";
@@ -278,6 +279,14 @@ function drawBars<T extends object>(model: BarModel, options: BarChartOptions<T>
         return el("rect", { ...shape, ...keys, ...link }, title);
       })
       .join("");
+  // The bars and where each value is printed, at the bar's end (finishBars): a range's label is
+  // drawn behind the bars and keeps clear of both.
+  const VALUE = 16;
+  const valueRoom: Rect[] = [...boxes.values()].map((b) =>
+    horizontal
+      ? { x: b.x, y: b.y, width: b.width + VALUE * 3, height: b.height }
+      : { x: b.x, y: b.y - VALUE, width: b.width, height: b.height + VALUE },
+  );
   // Annotations from the same scales Plot's are placed with: ranges behind the bars, notes last.
   const notes = annotationMarkup(
     "barChart",
@@ -288,6 +297,7 @@ function drawBars<T extends object>(model: BarModel, options: BarChartOptions<T>
         : continuousScale(value),
     horizontal,
     width,
+    valueRoom,
   );
   parts.push(notes.behind);
   parts.push(
