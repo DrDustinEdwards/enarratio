@@ -134,6 +134,7 @@ export function toolButton(
   onClick: () => void,
 ): HTMLButtonElement {
   const el = button("", onClick);
+  el.title = text;
   face(el, name, text);
   return el;
 }
@@ -150,6 +151,7 @@ export function popover(
   const details = document.createElement("details");
   details.className = cls;
   const summary = document.createElement("summary");
+  summary.title = text;
   face(summary, name, text);
   if (chevron) summary.append(icon("chevron"));
   panel.classList.add("enarratio-panel");

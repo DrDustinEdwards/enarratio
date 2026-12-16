@@ -40,7 +40,11 @@ export function toolbarMarkup(
   const bar: string[] = [];
   if (layer && (svg.match(/\sdata-enarratio-key=/g) ?? []).length > 1) {
     bar.push(
-      pending("button", { type: "button", "aria-pressed": "false" }, face("sound", s.sound)),
+      pending(
+        "button",
+        { type: "button", "aria-pressed": "false", title: s.sound },
+        face("sound", s.sound),
+      ),
     );
   }
   if (layer && parts.x && BRUSH_SCALES.includes(parts.x.type)) {
@@ -48,7 +52,7 @@ export function toolbarMarkup(
       pending(
         "details",
         { class: "enarratio-range" },
-        element("summary", {}, face("range", s.range)),
+        element("summary", { title: s.range }, face("range", s.range)),
       ),
     );
   }
@@ -60,7 +64,7 @@ export function toolbarMarkup(
   if (csv || exports.length > 0) {
     const items =
       csv + exports.map((text) => pending("button", { type: "button" }, escapeHtml(text))).join("");
-    const menu = `${element("summary", {}, face("download", s.download) + iconMarkup("chevron"))}${element("div", { class: "enarratio-panel enarratio-menu" }, items)}`;
+    const menu = `${element("summary", { title: s.download }, face("download", s.download) + iconMarkup("chevron"))}${element("div", { class: "enarratio-panel enarratio-menu" }, items)}`;
     // With no CSV link, nothing in the menu works without script, so the whole menu waits for it.
     bar.push(
       csv
