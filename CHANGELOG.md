@@ -7,6 +7,8 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+## [0.17.4] - 2026-12-16
+
 ### Fixed
 
 - `genomeTrack` draws features on a scale from 0.5 to length + 0.5, so end bases sit inside the frame and a length of 1 has width.
