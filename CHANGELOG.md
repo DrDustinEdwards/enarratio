@@ -7,6 +7,10 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+### Fixed
+
+- A bar chart that thins its x axis no longer cuts the labels it prints with an ellipsis: the labels that stay each have room for the longest name, so "Fall 2006" no longer reads "Fall 20…" on a phone.
+
 ## [0.18.0] - 2026-12-16
 
 ### Added

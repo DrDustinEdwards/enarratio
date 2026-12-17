@@ -651,4 +651,29 @@ describe("light sparkline", () => {
       expect(message(() => lite.sparkline(options))).toBe(expected);
     }
   });
+
+  it("keeps whole the labels a bar chart prints when it thins a crowded axis", () => {
+    const names = Array.from({ length: 21 }, (_, i) => `${i % 2 ? "Spring" : "Fall"} ${2006 + i}`);
+    const data = names.flatMap((meeting) => [
+      { meeting, format: "Talk", count: 10 },
+      { meeting, format: "Poster", count: 50 },
+    ]);
+    const root = parse(
+      lite.barChart({
+        data,
+        x: "meeting",
+        y: "count",
+        series: "format",
+        width: 291,
+        height: 240,
+        title: "t",
+        alt: "a",
+        xLabel: null,
+        yLabel: null,
+      }),
+    );
+    expect([...root.querySelectorAll("svg text")].some((t) => t.textContent?.includes("…"))).toBe(
+      false,
+    );
+  });
 });
