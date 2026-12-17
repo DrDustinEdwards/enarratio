@@ -241,7 +241,10 @@ export function barModel<T extends object>(given: BarChartOptions<T>): BarModel 
     ? Math.floor((labelMargin - 16) / 7)
     : named
       ? slotRoom
-      : Math.max(4, Math.floor(plot / (thinned?.length ?? xNames.length) / 7));
+      : thinned
+        ? // fitTicks left every printed label room for the longest name, so none is cut.
+          Math.max(...thinned.map((n) => n.length))
+        : Math.max(4, Math.floor(plot / xNames.length / 7));
   const cut = (text: string): string =>
     text.length <= room ? text : `${text.slice(0, room - 1).trimEnd()}…`;
   const tickLabel = (name: string): string =>
