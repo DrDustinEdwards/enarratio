@@ -115,7 +115,7 @@
   },
   "devDependencies": {
     "@drdustinedwards/site-helpers": "github:DrDustinEdwards/prelum#v1.0.0",
-    "@dustinedwards/devkit": "github:DrDustinEdwards/devkit#v1.0.1",
+    "@dustinedwards/devkit": "github:DrDustinEdwards/devkit#v1.0.2",
     "@dustinedwards/site-runtime": "github:DrDustinEdwards/site-runtime#v1.1.2",
     "@guidepup/guidepup": "0.41.0",
     "@guidepup/playwright": "0.21.0",
