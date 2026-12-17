@@ -7,6 +7,8 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-16
+
 ### Added
 
 - `iconControls` option: the toolbar's Sound, Range and Download controls show as icons alone. Each keeps its word as its accessible name and now carries it as a hover title.
