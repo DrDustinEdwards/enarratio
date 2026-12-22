@@ -8,9 +8,9 @@
   // Worker serving a product's site takes the product's name. A name that did not match would
   // deploy a second Worker.
   "name": "enarratio",
-  "compatibility_date": "2026-09-28",
+  "compatibility_date": "2026-12-22",
   // nodejs_als: AsyncLocalStorage, which the Sentry SDK keeps each invocation's reports apart with (site-runtime ./sentry).
-  "compatibility_flags": ["enable_request_signal", "nodejs_als"],
+  "compatibility_flags": ["nodejs_als"],
   // A minified bundle with its source maps uploaded, so stack traces in the logs still read.
   "minify": true,
   "upload_source_maps": true,
