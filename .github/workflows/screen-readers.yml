@@ -57,9 +57,7 @@ jobs:
         include:
           - os: windows-2025
             project: nvda-chrome
-          # Intel, not arm64: GitHub's arm64 macOS pool often has no runner to give and cancels
-          # the job after 15 minutes with no step run (actions/runner-images#15291).
-          - os: macos-15-intel
+          - os: macos-26
             project: voiceover-webkit
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
