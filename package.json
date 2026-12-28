@@ -114,7 +114,7 @@
     "bloat": "devkit-no-bloat"
   },
   "devDependencies": {
-    "@drdustinedwards/site-helpers": "github:DrDustinEdwards/prelum#v1.2.1",
+    "@drdustinedwards/site-helpers": "github:DrDustinEdwards/prelum#v1.2.2",
     "@dustinedwards/devkit": "github:DrDustinEdwards/devkit#v1.1.0",
     "@dustinedwards/site-runtime": "github:DrDustinEdwards/site-runtime#v1.5.0",
     "@guidepup/guidepup": "0.41.1",
