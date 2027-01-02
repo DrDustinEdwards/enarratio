@@ -161,7 +161,6 @@ spreads them into each chart.
 | `width`, `height` | `number`                              | Drawing size in CSS pixels, positive and finite. Drawings 480 pixels or wider keep at least 30rem on narrow screens and scroll sideways inside the figure, so their text stays readable. That frame is in the tab order (`tabindex="0"`) and named "{title}, scrolls sideways" ("Chart" without a title), so a keyboard can scroll it; `enhance()` drops that tab stop once the marks take focus.                                                                                                                                                                                         |
 | `hoverTitles`     | `boolean`                             | The browser's hover title (a `<title>`) on each mark, on by default. `false` leaves them out, for a site that shows no hover tooltips; each mark's details move to `data-enarratio-label`, which `enhance()` still names its points with, and the data stay in the table.                                                                                                                                                                                                                                                                                                                 |
 | `controls`        | `boolean`                             | The toolbar controls `enhance()` adds with its default options, written into the figure's toolbar ahead of it, inert: Sound (two or more marks), Range (a continuous x axis), and in the Download menu after "Download CSV", Download SVG, Download PNG, Download tactile SVG and Copy embed (with an `id`). The layer swaps in the working ones, so the page does not shift when it loads; with scripts off they are hidden. On by default; `false` leaves them out, for a page that never calls `enhance()` or turns those controls off. "Download CSV" is a link and stays either way. |
-| `iconControls`    | `boolean`                             | Shows each toolbar control as its icon alone. The word stays in the markup as the control's accessible name and shows as its hover title. Off by default.                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 Bar, line, area and scatter charts, and the diverging, waterfall, small
 multiples, histogram, density, box, strip, dot, range and dumbbell charts and
@@ -223,10 +222,9 @@ A chart returns:
 ```
 
 The toolbar (record 0035) sits above the drawing, under the head: Sound,
-Range and Download, each an icon and a word, on one row that never wraps (on
-a narrower phone the buttons tighten and Download drops its word; at 200%
-text every control shows its icon alone, and a hidden word stays as
-screen-reader text). Its panels open under it, over the drawing, so nothing
+Range and Download, each an icon alone, on one row that never wraps. Its
+word stays as screen-reader text (the control's name) and shows as its hover
+title. Its panels open under it, over the drawing, so nothing
 moves. The data table is visually hidden, right after the drawing, for screen
 readers and AI agents; sighted readers get the values from the hover and focus
 details, the summary and "Download CSV". If a row header is a link, the table
@@ -1743,7 +1741,6 @@ A test keeps this table and the stylesheet in step.
 | `--enarratio-z-tooltip`            | `10`                             | Stacking of the tooltip                                                                                      |
 | `--enarratio-z-controls`           | `2`                              | Stacking of the toolbar, so its panels open over the chart                                                   |
 | `--enarratio-gap-controls`         | `0.375em`                        | Between toolbar buttons, and between the toolbar and its panels                                              |
-| `--enarratio-gap-icon`             | `0.375em`                        | Between a toolbar icon and its word                                                                          |
 | `--enarratio-control-height`       | `2.25em`                         | Least height of toolbar buttons, menu items and range fields                                                 |
 | `--enarratio-padding-control`      | `0.25em 0.75em`                  | Toolbar buttons, menu items and range fields                                                                 |
 | `--enarratio-radius-control`       | `0.5em`                          | Toolbar buttons and their panels                                                                             |

@@ -24,16 +24,16 @@ export const CONTROL_RULES = `.enarratio-controls {
   gap: var(--enarratio-gap-controls, 0.375em);
   margin: var(--enarratio-space, 0.5em) 0;
   font-size: var(--enarratio-font-size-small, 0.875em);
-  container-type: inline-size;
 }
 .enarratio-controls > :is(button, details) { flex: none; }
 .enarratio-controls > button, .enarratio-controls > details > summary {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: var(--enarratio-gap-icon, 0.375em);
+  justify-content: center;
+  min-width: var(--enarratio-control-height, 2.25em);
   min-height: var(--enarratio-control-height, 2.25em);
-  padding: var(--enarratio-padding-control, 0.25em 0.75em);
+  padding: var(--enarratio-padding-control, 0.25em 0.5em);
   border: var(--enarratio-border-width, 1px) solid var(--enarratio-grid);
   border-radius: var(--enarratio-radius-control, 0.5em);
   background: var(--enarratio-background);
@@ -53,8 +53,8 @@ export const CONTROL_RULES = `.enarratio-controls {
 .enarratio svg.enarratio-icon {
   flex: none;
   display: inline-block;
-  width: 1em;
-  height: 1em;
+  width: 1.15em;
+  height: 1.15em;
   max-width: none;
   overflow: visible;
   font-size: inherit;
@@ -118,28 +118,7 @@ export const CONTROL_RULES = `.enarratio-controls {
 .enarratio-menu > :is(a, button):is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--enarratio-text) 8%, var(--enarratio-background));
 }
-@container (width < 23em) {
-  .enarratio-controls:not(:has(> :nth-child(4))) { gap: 0.25em; }
-  .enarratio-controls:not(:has(> :nth-child(4))) > :is(button, details > summary) { padding-inline: 0.5em; }
-}
-@container (width < 21.75em) {
-  .enarratio-controls:not(:has(> :nth-child(4))) > .enarratio-download .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-@container (width < 17.25em) {
-  .enarratio-controls:not(:has(> :nth-child(4))) .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-@container (width < 30em) {
-  .enarratio-controls:has(> :nth-child(4)) { gap: 0.25em; }
-  .enarratio-controls:has(> :nth-child(4)) > :is(button, details > summary) { padding-inline: 0.5em; }
-}
-@container (width < 26.75em) {
-  .enarratio-controls:has(> :nth-child(4)) > .enarratio-download .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-@container (width < 22.25em) {
-  .enarratio-controls:has(> :nth-child(4)) .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-.enarratio[data-enarratio-icon-controls] .enarratio-controls .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.enarratio[data-enarratio-icon-controls] .enarratio-controls > :is(button, details > summary) { padding-inline: 0.5em; }
+.enarratio-controls .enarratio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .enarratio-legend button { min-height: 24px; }
 .enarratio-legend button { box-sizing: border-box; }
 @media (scripting: none) {

@@ -18,7 +18,7 @@ function iconMarkup(name: keyof typeof ICONS): string {
   );
 }
 
-/** A toolbar control's face: its icon and its word, which is also its name. */
+/** A toolbar control's face: its icon, and its word as its name, visually hidden by the stylesheet. */
 function face(name: keyof typeof ICONS, text: string): string {
   return iconMarkup(name) + element("span", { class: "enarratio-label" }, escapeHtml(text));
 }
@@ -64,7 +64,7 @@ export function toolbarMarkup(
   if (csv || exports.length > 0) {
     const items =
       csv + exports.map((text) => pending("button", { type: "button" }, escapeHtml(text))).join("");
-    const menu = `${element("summary", { title: s.download }, face("download", s.download) + iconMarkup("chevron"))}${element("div", { class: "enarratio-panel enarratio-menu" }, items)}`;
+    const menu = `${element("summary", { title: s.download }, face("download", s.download))}${element("div", { class: "enarratio-panel enarratio-menu" }, items)}`;
     // With no CSV link, nothing in the menu works without script, so the whole menu waits for it.
     bar.push(
       csv

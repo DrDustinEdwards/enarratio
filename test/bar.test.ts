@@ -104,13 +104,8 @@ describe("barChart", () => {
     expect(fig.querySelector(".enarratio-csv")?.getAttribute("download")).toBe("entries.csv");
   });
 
-  it("marks the figure for icon-only controls and gives each control its word as a title", () => {
-    const plain = parse(barChart({ data: entries, x: "year", series: "type", alt: "Entries" }));
-    expect(plain.hasAttribute("data-enarratio-icon-controls")).toBe(false);
-    const icons = parse(
-      barChart({ data: entries, x: "year", series: "type", alt: "Entries", iconControls: true }),
-    );
-    expect(icons.hasAttribute("data-enarratio-icon-controls")).toBe(true);
+  it("gives each icon control its word as its name and hover title", () => {
+    const icons = parse(barChart({ data: entries, x: "year", series: "type", alt: "Entries" }));
     // The word stays as the name; the title repeats it for a hover.
     const sound = icons.querySelector(".enarratio-controls > button[aria-pressed]");
     expect(sound?.getAttribute("title")).toBe("Sound");

@@ -3,6 +3,7 @@ import { registerHooks } from "node:module";
 import { basename, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ENHANCE_STRINGS } from "enarratio/enhance";
+import { ICONS } from "../../dist/controls.js";
 import { root } from "./site.ts";
 
 // Capsomer's chart frame imports "enarratio" and "enarratio/redraw", its peer; here that is this
@@ -233,7 +234,7 @@ export async function loadExamples(): Promise<Example[]> {
 const DOWNLOAD_MENU = '<details class="enarratio-download"';
 
 /** Expand as enhance() writes it (controls.ts expander), inert until the layer replaces it. */
-const PENDING_EXPAND = `<button type="button" aria-pressed="false" data-enarratio-pending inert><span class="enarratio-icon" data-icon="expand" aria-hidden="true"></span><span class="enarratio-label">${ENHANCE_STRINGS.expand}</span></button>`;
+const PENDING_EXPAND = `<button type="button" aria-pressed="false" title="${ENHANCE_STRINGS.expand}" data-enarratio-pending inert><svg class="enarratio-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${ICONS.expand}"></path></svg><span class="enarratio-label">${ENHANCE_STRINGS.expand}</span></button>`;
 
 /**
  * A figure's markup with Expand in its toolbar: the gallery enhances with `expand: true`
