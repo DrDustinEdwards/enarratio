@@ -1,6 +1,6 @@
 {
   "name": "enarratio",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "Accessible, server-rendered charts and scientific figures for the web",
   "keywords": [
     "accessibility",
