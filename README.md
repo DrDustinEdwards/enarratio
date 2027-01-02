@@ -82,7 +82,7 @@ it draws:
 | `enarratio`                | Core, primitives and `tableChart`                                                                                                         | Nothing                                |
 | `enarratio/plot`           | `lineChart`, `areaChart`, `barChart`, `scatterPlot`, `heatmap` and the charts below                                                       | `@observablehq/plot linkedom`          |
 | `enarratio/science`        | `genomeTrack`, `titerPlot`, `doseResponse`, `survivalPlot`, `forestPlot`, `phylogeneticTree`, `networkChart`, and their statistics        | `@observablehq/plot d3-force linkedom` |
-| `enarratio/map`            | `dotMap` and `choroplethMap`, drawn from your own GeoJSON                                                                                 | Nothing                                |
+| `enarratio/map`            | `dotMap`, `choroplethMap` and `placeMap`, drawn from your own GeoJSON                                                                     | Nothing                                |
 | `enarratio/lite`           | `barChart`, `lineChart`, `areaChart` without Observable Plot, for the browser; also `enarratio/lite/bar`, `/line`, `/area`, `/sparkline`  | Nothing                                |
 | `enarratio/enhance`        | Browser interaction                                                                                                                       | Nothing                                |
 | `enarratio/redraw`         | Redraws a server's chart to its frame's width; `enarratio/redraw/narrow` holds `narrowChart`, the swap to a server's narrow drawing alone | Nothing                                |
@@ -226,6 +226,7 @@ all into `site/dist`.
 | `phylogeneticTree`                     | `enarratio/science` | A tree from Newick, rectangular, tips colored by group, support at the nodes                                                                              |
 | `dotMap`                               | `enarratio/map`     | Points sized by value over your streets or coastlines, landmarks as squares, one highlighted                                                              |
 | `choroplethMap`                        | `enarratio/map`     | Regions in five labeled steps of the sequential ramp, values printed where they fit, no data outlined                                                     |
+| `placeMap`                             | `enarratio/map`     | Named, numbered places over your streets and water, with measured routes and a scale bar                                                                  |
 | `sparkline`                            | `enarratio`         | A word-sized trend line                                                                                                                                   |
 | `progressRing`                         | `enarratio`         | Progress toward a total                                                                                                                                   |
 | `uptimeStrip`                          | `enarratio`         | Up, degraded, down or unmeasured, one tick per period                                                                                                     |

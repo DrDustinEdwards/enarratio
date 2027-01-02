@@ -66,6 +66,7 @@ export const ENGLISH: Strings = {
     tree: "Phylogenetic tree",
     "dot-map": "Dot map",
     choropleth: "Choropleth map",
+    "place-map": "Place map",
   },
   overview: (kind, points, series) =>
     `${kind} with ${series === undefined ? "" : `${plural(series, "series", "series")} and `}${plural(points, "point", "points")}.`,
@@ -143,6 +144,11 @@ export const ENGLISH: Strings = {
       .join(" "),
   landmarks: (count, name, highlighted) =>
     `${count === "1" ? "A square marks a landmark" : `${count} squares mark landmarks`} (${name})${highlighted ? `; the filled square is ${highlighted}` : ""}.`,
+  places: (names, routes) =>
+    [
+      `Numbered in order: ${and(names.map((name, i) => `${i + 1}, ${name}`))}.`,
+      ...routes.map((r) => `${r.from} to ${r.to} is ${r.distance} in a straight line.`),
+    ].join(" "),
   sparklineSummary: englishSparklineSentence,
   heatStripSummary: (s) =>
     `${s.subject ? `${s.subject}: ` : ""}${s.cells} cells, from ${s.first} to ${s.last}; lowest ${s.lowest}, highest ${s.highest}${s.missing ? `; ${s.missing} with no data` : ""}.`,
@@ -240,6 +246,9 @@ export const ENGLISH: Strings = {
     bandwidth: "Bandwidth",
     landmark: "Landmark",
     highlightedLandmark: "highlighted",
+    number: "Number",
+    place: "Place",
+    note: "Note",
     forecast: "Forecast",
     yes: "Yes",
     lowerBound: "Lower bound",

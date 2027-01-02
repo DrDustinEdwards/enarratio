@@ -73,7 +73,7 @@ const KEEP_HEIGHT = new Set([
  * 30rem: the narrow one keeps its own height, and under 30rem the wide one scales into the column
  * at that height (reserveCss), so the swap does not move the page.
  */
-const MAPS = new Set(["dot-map", "choropleth"]);
+const MAPS = new Set(["dot-map", "choropleth", "place-map"]);
 /**
  * The options an example passes, drawn at NARROW_WIDTH and at the height its wide drawing shows, so
  * the swap does not move the page. A chart that adds to the height it is given (the survival
@@ -178,6 +178,7 @@ const NAMES: Record<string, string> = {
   tree: "Phylogenetic tree",
   "dot-map": "Dot map",
   choropleth: "Choropleth map",
+  "place-map": "Place map",
   sparkline: "Sparklines",
   primitives: "Rings and uptime",
   "heat-strip": "Heat strip",

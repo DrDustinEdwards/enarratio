@@ -7,6 +7,11 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+### Added
+
+- `placeMap` in `enarratio/map`: named places, numbered in order, each with its name beside it, over the caller's streets; routes between places printed with their straight-line distance; and a scale bar. `units: "imperial"` gives feet and miles. The table lists each place with its note and position ([record 0044](docs/design/0044-place-maps.md)).
+- A basemap layer takes `tone: "water"`: rivers and canals are drawn as broad bands and lakes as areas, in the new optional `--enarratio-water` property (by default the grid color).
+
 ## [0.19.0] - 2027-01-01
 
 ### Changed

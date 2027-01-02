@@ -3,7 +3,7 @@
  * and listed agree, and bad GeoJSON fails naming the feature.
  */
 import { describe, expect, it } from "vitest";
-import { choroplethMap, dotMap } from "../src/map/index.js";
+import { choroplethMap, dotMap, placeMap } from "../src/map/index.js";
 import { parse } from "./helpers.js";
 
 const square = (name: string, west: number, south: number) => ({
@@ -191,5 +191,82 @@ describe("choroplethMap", () => {
         alt: "x",
       }),
     ).toThrow(/no region named "Nowhere"/);
+  });
+});
+
+describe("placeMap", () => {
+  const places = [
+    { name: "The lodging", longitude: -0.14, latitude: 51.518, note: "Where the walk starts" },
+    { name: "The bridge", longitude: -0.136, latitude: 51.516 },
+    { name: "The pawnshop", longitude: -0.13, latitude: 51.512 },
+  ];
+  const draw = (more: object = {}) =>
+    parse(
+      placeMap({
+        data: places,
+        routes: [{ from: "The lodging", to: "The pawnshop" }],
+        basemap: [{ geometry: streets, tone: "water" }],
+        alt: "Three sample places on a walk.",
+        ...more,
+      }),
+    );
+  const root = draw();
+
+  it("numbers the places in the order given, and names each beside its number", () => {
+    const marks = [...root.querySelectorAll('[data-enarratio-mark="place"] > g')];
+    expect(marks.map((m) => m.querySelector("text")?.textContent)).toEqual(["1", "2", "3"]);
+    expect(marks.map((m) => m.getAttribute("data-enarratio-col"))).toEqual(["0", "1", "2"]);
+    expect(marks[0]?.querySelector("title")?.textContent).toBe(
+      "1. The lodging: Where the walk starts",
+    );
+    const names = [...root.querySelectorAll('[data-enarratio-mark="place label"] text')];
+    expect(names.map((n) => n.textContent)).toEqual(places.map((p) => p.name));
+  });
+
+  it("measures a route in a straight line, in meters or in feet and miles", () => {
+    const words = (r: ParentNode) =>
+      r.querySelector('[data-enarratio-mark="route"] text')?.textContent;
+    // 0.01 degrees of longitude at 51.5 north is 692 m, and 0.006 of latitude is 667 m: 961 m.
+    expect(words(root)).toBe("960 m");
+    expect(words(draw({ units: "imperial" }))).toBe("0.6 mi");
+    expect(
+      words(draw({ routes: [{ from: "The lodging", to: "The bridge", label: "A short walk" }] })),
+    ).toBe("A short walk");
+    expect(root.textContent).toContain("The lodging to The pawnshop is 960 m in a straight line.");
+  });
+
+  it("draws a scale bar of a round length", () => {
+    const scale = (r: ParentNode) =>
+      r.querySelector('[data-enarratio-mark="map scale"] text')?.textContent;
+    expect(scale(root)).toBe("200 m");
+    expect(scale(draw({ units: "imperial" }))).toBe("500 ft");
+  });
+
+  it("draws water as its own layer, and lists every place in the table", () => {
+    const water = root.querySelector('[data-enarratio-mark="water"]');
+    expect(water?.querySelector("path")).not.toBeNull();
+    // Its own property, and the grid color for a theme that does not set it.
+    for (const paint of ["fill", "stroke"]) {
+      expect(water?.getAttribute(paint)).toBe("var(--enarratio-water, var(--enarratio-grid))");
+    }
+    const rows = [...root.querySelectorAll("table tbody tr")].map((tr) =>
+      [...tr.querySelectorAll("th, td")].slice(0, 3).map((c) => c.textContent?.trim()),
+    );
+    expect(rows).toEqual([
+      ["1", "The lodging", "Where the walk starts"],
+      ["2", "The bridge", ""],
+      ["3", "The pawnshop", ""],
+    ]);
+  });
+
+  it("fails on a place that is nowhere, a repeated name, and a route to no place", () => {
+    const one = { name: "A", longitude: 0, latitude: 0 };
+    expect(() => placeMap({ data: [{ ...one, latitude: 95 }], alt: "x" })).toThrow(
+      /place 1 \(A\) is not at a longitude and latitude/,
+    );
+    expect(() => placeMap({ data: [one, one], alt: "x" })).toThrow(/two places are named "A"/);
+    expect(() => placeMap({ data: [one], routes: [{ from: "A", to: "B" }], alt: "x" })).toThrow(
+      /route 1 names "B", which is not a place/,
+    );
   });
 });

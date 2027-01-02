@@ -26,6 +26,11 @@ export interface BasemapLayer {
    * without covering another label. Features sharing a name are labeled once.
    */
   readonly labels?: string;
+  /**
+   * `"water"` draws the layer as water: rivers and canals as broad pale bands, lakes and seas as
+   * pale areas, in `--enarratio-water` (by default the grid color). Otherwise lines are thin.
+   */
+  readonly tone?: "water";
 }
 
 interface Box {
@@ -115,6 +120,7 @@ export function drawBasemap(
   const line = 12 * textGrowth(width);
   const areas: string[] = [];
   const lines: string[] = [];
+  const water: string[] = [];
   const labels: string[] = [];
   const place = (label: string, x: number, y: number, angle: number, onLine: boolean): boolean => {
     const w = label.length * ch;
@@ -162,9 +168,14 @@ export function drawBasemap(
       ),
     }));
     const area = polygonPath(projected.flatMap((p) => p.polygons));
-    if (area) areas.push(el("path", { d: area, "fill-rule": "evenodd" }));
     const path = linePath(projected.flatMap((p) => p.lines));
-    if (path) lines.push(el("path", { d: path }));
+    if (layer.tone === "water") {
+      if (area) water.push(el("path", { d: area, "fill-rule": "evenodd", stroke: "none" }));
+      if (path) water.push(el("path", { d: path, fill: "none" }));
+    } else {
+      if (area) areas.push(el("path", { d: area, "fill-rule": "evenodd" }));
+      if (path) lines.push(el("path", { d: path }));
+    }
     if (layer.labels === undefined) return;
 
     const byName = new Map<string, typeof projected>();
@@ -208,7 +219,7 @@ export function drawBasemap(
 
   return {
     svg:
-      areas.length + lines.length === 0
+      areas.length + lines.length + water.length === 0
         ? ""
         : el(
             "g",
@@ -216,6 +227,21 @@ export function drawBasemap(
             [
               areas.length > 0
                 ? el("g", { fill: "var(--enarratio-grid)", stroke: "none" }, areas.join(""))
+                : "",
+              water.length > 0
+                ? el(
+                    "g",
+                    {
+                      "data-enarratio-mark": "water",
+                      fill: "var(--enarratio-water, var(--enarratio-grid))",
+                      stroke: "var(--enarratio-water, var(--enarratio-grid))",
+                      // A canal reads as a band, several times a street's line.
+                      "stroke-width": num(7 * textGrowth(width)),
+                      "stroke-linejoin": "round",
+                      "stroke-linecap": "round",
+                    },
+                    water.join(""),
+                  )
                 : "",
               lines.length > 0
                 ? el(
