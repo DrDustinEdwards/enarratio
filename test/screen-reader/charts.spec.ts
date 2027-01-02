@@ -18,6 +18,7 @@ const CHARTS = [
   { id: "stacked-bar", kind: "bar" },
   { id: "line", kind: "line" },
   { id: "dot-map", kind: "map" },
+  { id: "place-map", kind: "map" },
 ] as const;
 
 // Every phrase the reader speaks, not only what follows a Guidepup command: focusing the points

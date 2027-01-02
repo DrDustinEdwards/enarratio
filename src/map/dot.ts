@@ -8,9 +8,8 @@ import { charWidth, DEFAULT_WIDTH, textGrowth } from "../render/size.js";
 import { numberFormat, stringsFor, valueFormat } from "../render/text.js";
 import { type BasemapLayer, clipped, drawBasemap, readingRanks } from "./draw.js";
 import {
-  mapSize,
   extentOf,
-  fitExtent,
+  fitMap,
   type GeoExtent,
   type Projection,
   positionsOf,
@@ -235,21 +234,13 @@ export function dotMap<T extends object>(options: DotMapOptions<T>): string {
       ...landmarks.map((l) => [l.longitude, l.latitude] as [number, number]),
     ]);
   const pad = maxRadius + 2;
-  const { mapWidth, mapHeight, height } = mapSize(options.projection, extent, {
+  // The drawn frame (the basemap's clip) is the whole map area, a little past the extent.
+  const { project, frame, height } = fitMap(options.projection, extent, {
     width,
     height: options.height,
     pad,
     below: keyHeight,
   });
-  const project = fitExtent(options.projection, extent, {
-    left: pad,
-    top: pad,
-    width: mapWidth,
-    height: mapHeight,
-  });
-  // A drawn frame (the basemap's clip) is the whole map area, a little past the extent.
-  const frame = { left: 0, top: 0, width, height: mapHeight + 2 * pad };
-  const drawable = Object.assign(project, { frame });
 
   const at = points.map((p) => project(p.lon, p.lat));
   const ranks = readingRanks(at, frame);
@@ -296,7 +287,7 @@ export function dotMap<T extends object>(options: DotMapOptions<T>): string {
     const half = l.highlight ? 5.5 : 3.5;
     labelBoxes.push({ x0: x - half, y0: y - half, x1: x + half, y1: y + half });
   }
-  const basemap = drawBasemap(KIND, options.basemap ?? [], drawable, width, labelBoxes);
+  const basemap = drawBasemap(KIND, options.basemap ?? [], project, width, labelBoxes);
   // Positions on the basemap are read too, so a bad one fails here, not silently.
   for (const layer of options.basemap ?? [])
     positionsOf(readGeoJson(KIND, "basemap", layer.geometry));
@@ -342,7 +333,7 @@ export function dotMap<T extends object>(options: DotMapOptions<T>): string {
     })
     .join("");
 
-  let cursor = mapHeight + 2 * pad + 4;
+  let cursor = frame.height + 4;
   const key = rows
     .map((row, r) => {
       const h = rowHeights[r] as number;

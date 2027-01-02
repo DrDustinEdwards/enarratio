@@ -10,7 +10,7 @@ ships only what it uses.
 | `enarratio/adapters/shadcn.css`, `radix.css`, `material.css` | The color properties from shadcn/ui, Radix Colors or Material Design 3 ([adapters guide](adapters.md)); `labels.css`, the label on each fill, for an adapter of your own                                      | `enarratio/base.css`                                                        |
 | `enarratio/plot`                                             | `lineChart`, `areaChart`, `barChart`, `scatterPlot`, `heatmap`                                                                                                                                                | Peers `@observablehq/plot`, and `linkedom` outside a browser                |
 | `enarratio/science`                                          | `genomeTrack`, `titerPlot`, `geometricSummary`, `networkChart`                                                                                                                                                | Peers `@observablehq/plot` and `d3-force`, and `linkedom` outside a browser |
-| `enarratio/map`                                              | `dotMap`, `choroplethMap`, drawn from the caller's GeoJSON                                                                                                                                                    | Nothing                                                                     |
+| `enarratio/map`                                              | `dotMap`, `choroplethMap`, `placeMap`, drawn from the caller's GeoJSON                                                                                                                                        | Nothing                                                                     |
 | `enarratio/lite`                                             | `barChart`, `lineChart`, `areaChart` drawn without Observable Plot, and `sparkline`; also one entry per chart: `enarratio/lite/bar`, `enarratio/lite/line`, `enarratio/lite/area`, `enarratio/lite/sparkline` | Nothing                                                                     |
 | `enarratio/enhance`                                          | Interaction for charts already on the page; runs in the browser                                                                                                                                               | Nothing                                                                     |
 | `enarratio/redraw`                                           | Draws a server's chart again at its frame's width in the browser, then enhances it                                                                                                                            | Nothing                                                                     |
@@ -1084,6 +1084,36 @@ under 5), `basemap?`, `landmarks?`, `landmarkLabel?` (default "Landmark"),
 `{ name: string; longitude: number; latitude: number; highlight?: boolean }`.
 At most one landmark is highlighted.
 
+### `placeMap`
+
+`placeMap(options: PlaceMapOptions): string`. Named places, numbered in the
+order given, over a quiet basemap: the map for a walk, a tour or the setting of
+a story ([record 0044](design/0044-place-maps.md)). Each place is a filled
+circle holding its number, with its name beside it on the first side that is
+clear (right, left, above, below). A route is a dashed straight line between
+two places, printed with its distance over the earth's surface, and a scale
+bar of a round length sits at the bottom left. The data table lists every place
+with its number, note, longitude and latitude, and the summary names the places
+in order and each route's distance. With `enarratio/enhance` the places are
+walked by keyboard in their numbered order.
+
+### `PlaceMapOptions`
+
+`FigureOptions` plus `data` (the places, in the order they are numbered), and `routes?`, `basemap?`, `placeHeader?`
+(default "Place"), `units?` (`"metric"`, the default, or `"imperial"`: feet
+and miles on the scale bar and the routes), `extent?` (by default the places
+with a fifth of their spread round them) and `projection?`.
+
+### `MapPlace`
+
+`{ name: string; longitude: number; latitude: number; note?: string }`. Names
+are unique.
+
+### `MapRoute`
+
+`{ from: string; to: string; label?: string }` joins two places by name;
+`label` replaces the measured distance.
+
 ### `choroplethMap`
 
 `choroplethMap(options: ChoroplethMapOptions<T>): string`. Regions shaded in
@@ -1104,9 +1134,11 @@ property naming each region), `data`, `region` and `value` (fields), and
 
 ### `BasemapLayer`
 
-`{ geometry: GeoJson; labels?: string }`. Lines and areas drawn under the data
-in the muted text color and the grid color; `labels` names the feature property
-printed along each line or in each area, once per name.
+`{ geometry: GeoJson; labels?: string; tone?: "water" }`. Lines and areas drawn
+under the data in the muted text color and the grid color; `labels` names the
+feature property printed along each line or in each area, once per name.
+`tone: "water"` draws the layer's lines as broad bands and fills its areas, in
+`--enarratio-water` (by default the grid color).
 
 ### `GeoJson`
 

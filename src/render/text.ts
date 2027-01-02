@@ -127,6 +127,10 @@ export interface Terms {
   readonly landmark: string;
   /** After the highlighted landmark's name in the table: "Pump 7 (highlighted)". */
   readonly highlightedLandmark: string;
+  /** A place map's table headers: the place's number, its name and its note. */
+  readonly number: string;
+  readonly place: string;
+  readonly note: string;
   readonly forecast: string;
   /** A table cell marking a row as forecast. */
   readonly yes: string;
@@ -297,6 +301,11 @@ export interface Strings {
   }) => string;
   /** A dot map's landmarks: how many, what they are, and the one highlighted. */
   readonly landmarks: (count: string, name: string, highlighted?: string) => string;
+  /** A place map's places, in their numbered order, and each route's ends and distance. */
+  readonly places: (
+    names: readonly string[],
+    routes: readonly { readonly from: string; readonly to: string; readonly distance: string }[],
+  ) => string;
   /** The primitives' generated text alternatives; `subject` is the label, or "". */
   readonly sparklineSummary: (sparkline: SparklineSentence) => string;
   readonly heatStripSummary: (strip: {

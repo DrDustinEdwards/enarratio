@@ -247,7 +247,7 @@ function aspect(projection: Projection | undefined, extent: GeoExtent): number {
 }
 
 /** The size of a map drawn `width` wide with `pad` around it and `below` more under it (a key): the caller's height, or one that follows the extent's shape, at most 1.5 times the width. */
-export function mapSize(
+function mapSize(
   projection: Projection | undefined,
   extent: GeoExtent,
   size: { width: number; height: number | undefined; pad: number; below: number },
@@ -262,11 +262,7 @@ export function mapSize(
 }
 
 /** Fits the extent into the frame without stretching it, centered, with north up. */
-export function fitExtent(
-  projection: Projection | undefined,
-  extent: GeoExtent,
-  frame: Frame,
-): Fitted {
+function fitExtent(projection: Projection | undefined, extent: GeoExtent, frame: Frame): Fitted {
   const project = planar(projection, extent);
   const b = planarBox(project, extent);
   const k = Math.min(frame.width / (b.x1 - b.x0 || 1), frame.height / (b.y1 - b.y0 || 1));
@@ -296,6 +292,27 @@ function thin(points: readonly (readonly [number, number])[]): [number, number][
 
 const pathOf = (points: readonly (readonly [number, number])[]): string =>
   points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${num(x)},${num(y)}`).join("");
+
+/**
+ * A map laid out: the extent fitted `pad` inside the drawing, in a frame (the basemap's clip) the
+ * drawing's whole width, a little past the extent, with `below` kept under it for a key.
+ */
+export function fitMap(
+  projection: Projection | undefined,
+  extent: GeoExtent,
+  size: { width: number; height: number | undefined; pad: number; below: number },
+): { project: Fitted; frame: Frame; height: number } {
+  const { width, pad } = size;
+  const { mapWidth, mapHeight, height } = mapSize(projection, extent, size);
+  const frame = { left: 0, top: 0, width, height: mapHeight + 2 * pad };
+  const fitted = fitExtent(projection, extent, {
+    left: pad,
+    top: pad,
+    width: mapWidth,
+    height: mapHeight,
+  });
+  return { project: Object.assign(fitted, { frame }), frame, height };
+}
 
 /** A path for some lines in the drawing. */
 export function linePath(lines: readonly (readonly (readonly [number, number])[])[]): string {

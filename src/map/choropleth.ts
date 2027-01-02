@@ -17,9 +17,8 @@ import { charWidth, DEFAULT_WIDTH, textGrowth } from "../render/size.js";
 import { stringsFor, valueFormat } from "../render/text.js";
 import { type BasemapLayer, clipped, drawBasemap, readingRanks } from "./draw.js";
 import {
-  mapSize,
   extentOf,
-  fitExtent,
+  fitMap,
   type GeoExtent,
   type GeoJson,
   labelPoint,
@@ -129,22 +128,12 @@ export function choroplethMap<T extends object>(options: ChoroplethMapOptions<T>
   const width = options.width ?? DEFAULT_WIDTH;
   const extent = options.extent ?? extentOf(positionsOf(shapes), 0.02);
   const pad = 4;
-  const { mapWidth, mapHeight, height } = mapSize(options.projection, extent, {
+  const { project, frame, height } = fitMap(options.projection, extent, {
     width,
     height: options.height,
     pad,
     below: 0,
   });
-  const frame = { left: 0, top: 0, width, height };
-  const project = Object.assign(
-    fitExtent(options.projection, extent, {
-      left: pad,
-      top: pad,
-      width: mapWidth,
-      height: mapHeight,
-    }),
-    { frame },
-  );
 
   const drawn = regions.map((r) => {
     const polygons = r.polygons.map((rings) =>
