@@ -7,6 +7,8 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+## [0.20.0] - 2027-01-02
+
 ### Added
 
 - `placeMap` in `enarratio/map`: named places, numbered in order, each with its name beside it, over the caller's streets; routes between places printed with their straight-line distance; and a scale bar. `units: "imperial"` gives feet and miles. The table lists each place with its note and position ([record 0044](docs/design/0044-place-maps.md)).
