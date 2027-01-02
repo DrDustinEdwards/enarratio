@@ -119,7 +119,7 @@ function icon(name: keyof typeof ICONS): SVGSVGElement {
   return svg;
 }
 
-/** A toolbar control's face: its icon and its word, which is also its name. */
+/** A toolbar control's face: its icon, and its word as its name, visually hidden by the stylesheet. */
 function face(el: HTMLElement, name: keyof typeof ICONS, text: string): void {
   const word = document.createElement("span");
   word.className = "enarratio-label";
@@ -127,7 +127,7 @@ function face(el: HTMLElement, name: keyof typeof ICONS, text: string): void {
   el.append(icon(name), word);
 }
 
-/** A toolbar button: an icon and a word. */
+/** A toolbar button: an icon, named by its word, which is also its hover title. */
 export function toolButton(
   name: keyof typeof ICONS,
   text: string,
@@ -146,14 +146,12 @@ export function popover(
   text: string,
   panel: HTMLElement,
   listen: (target: EventTarget, type: string, handler: (event: Event) => void) => void,
-  chevron = false,
 ): HTMLDetailsElement {
   const details = document.createElement("details");
   details.className = cls;
   const summary = document.createElement("summary");
   summary.title = text;
   face(summary, name, text);
-  if (chevron) summary.append(icon("chevron"));
   panel.classList.add("enarratio-panel");
   details.append(summary, panel);
   listen(details, "keydown", (e) => {
@@ -206,7 +204,7 @@ export function downloadMenu(
   const list = document.createElement("div");
   list.className = "enarratio-menu";
   list.append(...items);
-  const menu = popover("enarratio-download", "download", strings.download, list, listen, true);
+  const menu = popover("enarratio-download", "download", strings.download, list, listen);
   const summary = menu.firstElementChild as HTMLElement;
   listen(list, "click", (e) => {
     if (!(e.target as Element).closest("a, button")) return;

@@ -150,7 +150,7 @@ describe("enarratio/lite in the browser", () => {
       drawnByPlot,
     );
     const shot = async (id: string): Promise<PNG> => {
-      const svg = await page.$(`#${id} svg`);
+      const svg = await page.$(`#${id} .enarratio-frame > svg`);
       if (!svg) throw new Error(`no chart drawn in #${id}`);
       return PNG.sync.read(Buffer.from(await svg.screenshot({ type: "png" })));
     };

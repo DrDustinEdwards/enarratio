@@ -4,6 +4,8 @@ Status: accepted, 2026-11-11. Replaces the "Show data" disclosure of [0023](0023
 the chart and table switch of [0021](0021-native-points-and-reader-controls.md), and where the
 downloads of [0027](0027-contrast-export-and-roles.md) and the controls of
 [0033](0033-no-shift-on-load.md) sit.
+Since 2027-01-02 the controls show as icons alone, at Dustin's request: the word is the name and the
+hover title, not visible text, and Download has no chevron.
 
 ## Problem
 
