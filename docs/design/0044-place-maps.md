@@ -18,8 +18,10 @@ alt text. Dustin asked on 2027-01-02 for maps and graphs that follow light and d
    already passes the theme's contrast check.
 2. **Every place is named on the map.** A name goes right of its number, else left, above or
    below: the first side clear of the other places, names, routes' words and the scale bar, and
-   inside the map. Street names are placed after, so they give way. A place map is for a handful
-   of places; it has no key, since a key would send the reader back and forth.
+   inside the map. Street names are placed after, so they give way. When any name has no clear
+   side, all of them move to a key under the map, each with its numbered circle: a phone drawing
+   of five places a few streets apart printed one name over another place's number (Dustin's
+   Petersburg map, 2027-01-02). A key sends the reader back and forth, so it is the fallback only.
 3. **Routes are straight and measured.** A route joins two places by name with a dashed line and
    prints the great-circle distance between them (haversine on the mean earth radius), rounded to
    10 m under a kilometer and to a tenth of a kilometer above; in imperial units, to 50 ft under

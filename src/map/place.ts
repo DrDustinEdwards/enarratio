@@ -83,8 +83,9 @@ function roundLength(room: number): number {
 
 /**
  * A map of named places, numbered in the order given, over the caller's own streets and water.
- * Every place prints its name beside its number, a route between two places prints its distance,
- * and a scale bar gives the map's size. The table lists each place with its position. With
+ * Every place prints its name beside its number, or, where the names would cover one another (on a
+ * phone, say), in a key under the map. A route between two places prints its distance, and a scale
+ * bar gives the map's size. The table lists each place with its position. With
  * `enarratio/enhance` the places are walked by keyboard in their numbered order.
  *
  * Enarratio ships no streets: pass GeoJSON in longitude and latitude.
@@ -96,6 +97,11 @@ function roundLength(room: number): number {
  *   basemap: [{ geometry: streets }, { geometry: canals, tone: "water" }], alt: "..." });
  */
 export function placeMap(options: PlaceMapOptions): string {
+  return drawPlaces(options, false) ?? (drawPlaces(options, true) as string);
+}
+
+/** The map with its names beside their numbers, or in a key under it; undefined when a name has no clear side. */
+function drawPlaces(options: PlaceMapOptions, keyed: boolean): string | undefined {
   const places = options.data;
   validateFigure(KIND, options, places);
   const strings = stringsFor(options.strings);
@@ -160,11 +166,17 @@ export function placeMap(options: PlaceMapOptions): string {
       0.2,
     );
   const pad = radius + 2;
+  // The key under the map: a numbered circle and a name to a row, in as many columns as fit.
+  const row = 2 * radius + gap;
+  const nameAt = 2 * radius + gap;
+  const keyWidth = nameAt + Math.max(...places.map((p) => p.name.length)) * ch + 2 * gap;
+  const columns = Math.max(1, Math.min(places.length, Math.floor(width / keyWidth)));
+  const perColumn = Math.ceil(places.length / columns);
   const { project, frame, height } = fitMap(options.projection, extent, {
     width,
     height: options.height,
     pad,
-    below: 0,
+    below: keyed ? 2 * gap + perColumn * row : 0,
   });
   const fits = (b: Box): boolean =>
     b.x0 >= frame.left &&
@@ -269,37 +281,62 @@ export function placeMap(options: PlaceMapOptions): string {
     })
     .join("");
 
+  const number = (i: number, x: number, y: number): string =>
+    el("circle", {
+      cx: num(x),
+      cy: num(y),
+      r: num(radius),
+      fill: "var(--enarratio-series-1)",
+      stroke: "var(--enarratio-background)",
+      "stroke-width": num(1.5 * grow),
+    }) +
+    el(
+      "text",
+      {
+        x: num(x),
+        y: num(y),
+        dy: "0.32em",
+        "font-weight": "700",
+        fill: "var(--enarratio-series-text-1)",
+      },
+      String(i + 1),
+    );
+
   // A place's name goes right of its number, else left, above or below: the first that is clear.
-  const nameMarks = places
-    .map((p, i) => {
-      const [x, y] = at[i] as [number, number];
-      const w = p.name.length * ch;
-      const reach = radius + gap;
-      const sides = [
-        { anchor: "start", tx: x + reach, ty: y, x0: x + reach, y0: y - line / 2 },
-        { anchor: "end", tx: x - reach, ty: y, x0: x - reach - w, y0: y - line / 2 },
-        { anchor: "middle", tx: x, ty: y - reach - line / 2, x0: x - w / 2, y0: y - reach - line },
-        { anchor: "middle", tx: x, ty: y + reach + line / 2, x0: x - w / 2, y0: y + reach },
-      ].map((s) => ({ ...s, box: { x0: s.x0, y0: s.y0, x1: s.x0 + w, y1: s.y0 + line } }));
-      const side =
-        sides.find((s) => fits(s.box) && !taken.some((t) => overlaps(t, s.box))) ??
-        sides.find((s) => fits(s.box)) ??
-        (sides[0] as (typeof sides)[number]);
-      taken.push(side.box);
-      return el(
-        "text",
-        {
-          x: num(side.tx),
-          y: num(side.ty),
-          dy: "0.32em",
-          "text-anchor": side.anchor,
-          "font-weight": "600",
-          ...halo,
-        },
-        text(p.name),
-      );
-    })
-    .join("");
+  let nameMarks = "";
+  for (const [i, p] of places.entries()) {
+    const words = { dy: "0.32em", "font-weight": "600" };
+    if (keyed) {
+      const x = Math.floor(i / perColumn) * (width / columns);
+      const y = frame.height + 2 * gap + ((i % perColumn) + 0.5) * row;
+      nameMarks +=
+        number(i, x + radius + gap / 4, y) +
+        el(
+          "text",
+          { x: num(x + nameAt), y: num(y), "text-anchor": "start", ...words },
+          text(p.name),
+        );
+      continue;
+    }
+    const [x, y] = at[i] as [number, number];
+    const w = p.name.length * ch;
+    const reach = radius + gap;
+    const side = [
+      { anchor: "start", tx: x + reach, ty: y, x0: x + reach, y0: y - line / 2 },
+      { anchor: "end", tx: x - reach, ty: y, x0: x - reach - w, y0: y - line / 2 },
+      { anchor: "middle", tx: x, ty: y - reach - line / 2, x0: x - w / 2, y0: y - reach - line },
+      { anchor: "middle", tx: x, ty: y + reach + line / 2, x0: x - w / 2, y0: y + reach },
+    ]
+      .map((s) => ({ ...s, box: { x0: s.x0, y0: s.y0, x1: s.x0 + w, y1: s.y0 + line } }))
+      .find((s) => fits(s.box) && !taken.some((t) => overlaps(t, s.box)));
+    if (!side) return undefined;
+    taken.push(side.box);
+    nameMarks += el(
+      "text",
+      { x: num(side.tx), y: num(side.ty), "text-anchor": side.anchor, ...words, ...halo },
+      text(p.name),
+    );
+  }
 
   const basemap = drawBasemap(KIND, options.basemap ?? [], project, width, taken);
   for (const layer of options.basemap ?? [])
@@ -315,26 +352,7 @@ export function placeMap(options: PlaceMapOptions): string {
         Object.fromEntries(
           datumAttributes({ key: markKey(p.name, p.longitude, p.latitude), column: i, row: 0 }),
         ),
-        el("title", {}, text(describe(p, i))) +
-          el("circle", {
-            cx: num(x),
-            cy: num(y),
-            r: num(radius),
-            fill: "var(--enarratio-series-1)",
-            stroke: "var(--enarratio-background)",
-            "stroke-width": num(1.5 * grow),
-          }) +
-          el(
-            "text",
-            {
-              x: num(x),
-              y: num(y),
-              dy: "0.32em",
-              "font-weight": "700",
-              fill: "var(--enarratio-series-text-1)",
-            },
-            String(i + 1),
-          ),
+        el("title", {}, text(describe(p, i))) + number(i, x, y),
       );
     })
     .join("");
