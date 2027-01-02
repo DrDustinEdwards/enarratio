@@ -305,17 +305,17 @@ function drawPlaces(options: PlaceMapOptions, keyed: boolean): string | undefine
   // A place's name goes right of its number, else left, above or below: the first that is clear.
   let nameMarks = "";
   for (const [i, p] of places.entries()) {
-    const words = { dy: "0.32em", "font-weight": "600" };
+    const words = (anchor: string) => ({
+      dy: "0.32em",
+      "text-anchor": anchor,
+      "font-weight": "600",
+    });
     if (keyed) {
       const x = Math.floor(i / perColumn) * (width / columns);
       const y = frame.height + 2 * gap + ((i % perColumn) + 0.5) * row;
       nameMarks +=
         number(i, x + radius + gap / 4, y) +
-        el(
-          "text",
-          { x: num(x + nameAt), y: num(y), "text-anchor": "start", ...words },
-          text(p.name),
-        );
+        el("text", { x: num(x + nameAt), y: num(y), ...words("start") }, text(p.name));
       continue;
     }
     const [x, y] = at[i] as [number, number];
@@ -333,7 +333,7 @@ function drawPlaces(options: PlaceMapOptions, keyed: boolean): string | undefine
     taken.push(side.box);
     nameMarks += el(
       "text",
-      { x: num(side.tx), y: num(side.ty), "text-anchor": side.anchor, ...words, ...halo },
+      { x: num(side.tx), y: num(side.ty), ...words(side.anchor), ...halo },
       text(p.name),
     );
   }
