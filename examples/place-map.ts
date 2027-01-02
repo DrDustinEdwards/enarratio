@@ -43,7 +43,10 @@ export default placeMap({
     { name: "The pawnshop", longitude: 0.0046, latitude: 51.5026, note: "Where it ends" },
   ],
   routes: [{ from: "The lodging", to: "The pawnshop" }],
-  basemap: [{ geometry: canal, tone: "water" }, { geometry: streets, labels: "name" }],
+  basemap: [
+    { geometry: canal, tone: "water" },
+    { geometry: streets, labels: "name" },
+  ],
   title: "The walk crosses the town in under a kilometer",
   alt: "Map of a sample town with four numbered places: the lodging in the north-west, a canal bridge, the market well, and the pawnshop in the south-east, 920 meters from the lodging in a straight line.",
   caption: "Illustrative data.",
