@@ -7,6 +7,10 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+### Fixed
+
+- `placeMap` no longer prints a name over another place. When a name has no clear side (a phone drawing of places close together), every name moves to a numbered key under the map.
+
 ## [0.20.0] - 2027-01-02
 
 ### Added

@@ -223,6 +223,27 @@ describe("placeMap", () => {
     expect(names.map((n) => n.textContent)).toEqual(places.map((p) => p.name));
   });
 
+  it("moves every name to a key under the map when one has no clear side", () => {
+    const close = [0, 1, 2, 3, 4].map((n) => ({
+      name: `A rather long place name ${n}`,
+      longitude: -0.14 + n * 0.0001,
+      latitude: 51.515,
+    }));
+    const crowded = draw({ data: close, routes: [], width: 288 });
+    const svg = crowded.querySelector('svg[role="img"]');
+    const markers = [...crowded.querySelectorAll('[data-enarratio-mark="place"] circle')];
+    const lowest = Math.max(...markers.map((c) => Number(c.getAttribute("cy"))));
+    const key = crowded.querySelector('[data-enarratio-mark="place label"]');
+    const words = [...(key?.querySelectorAll("text") ?? [])];
+    expect(words.map((t) => t.textContent)).toEqual(
+      close.flatMap((p, i) => [String(i + 1), p.name]),
+    );
+    const ys = words.map((t) => Number(t.getAttribute("y")));
+    expect(Math.min(...ys)).toBeGreaterThan(lowest);
+    expect(Math.max(...ys)).toBeLessThan(Number(svg?.getAttribute("height")));
+    expect(new Set(ys).size).toBe(close.length);
+  });
+
   it("measures a route in a straight line, in meters or in feet and miles", () => {
     const words = (r: ParentNode) =>
       r.querySelector('[data-enarratio-mark="route"] text')?.textContent;
