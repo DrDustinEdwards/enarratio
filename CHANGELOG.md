@@ -7,6 +7,8 @@ change the public API; every such change is listed here.
 
 ## [Unreleased]
 
+## [0.19.0] - 2027-01-01
+
 ### Changed
 
 - The toolbar's controls always show as icons alone, and Download has no chevron. Each word stays as the control's accessible name and hover title.
