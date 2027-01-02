@@ -243,7 +243,12 @@ describe("placeMap", () => {
   });
 
   it("draws water as its own layer, and lists every place in the table", () => {
-    expect(root.querySelector('[data-enarratio-mark="water"] path')).not.toBeNull();
+    const water = root.querySelector('[data-enarratio-mark="water"]');
+    expect(water?.querySelector("path")).not.toBeNull();
+    // Its own property, and the grid color for a theme that does not set it.
+    for (const paint of ["fill", "stroke"]) {
+      expect(water?.getAttribute(paint)).toBe("var(--enarratio-water, var(--enarratio-grid))");
+    }
     const rows = [...root.querySelectorAll("table tbody tr")].map((tr) =>
       [...tr.querySelectorAll("th, td")].slice(0, 3).map((c) => c.textContent?.trim()),
     );
